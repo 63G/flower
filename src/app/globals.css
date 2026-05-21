@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background: #06070b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #06070b;
+}
+
+body {
+  color: #f7efe7;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid rgba(255, 229, 190, .85);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: rgba(255, 219, 176, .24);
+}
+
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: .09;
+  mix-blend-mode: overlay;
+  background-image:
+    radial-gradient(circle at 25% 15%, rgba(255, 255, 255, .52) 0 1px, transparent 1px),
+    radial-gradient(circle at 75% 65%, rgba(255, 255, 255, .38) 0 1px, transparent 1px);
+  background-size: 3px 3px, 5px 5px;
+}
+
+.garden-mask {
+  mask-image: linear-gradient(to top, transparent 0%, black 18%, black 100%);
+}
+
+.touch-callout {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
